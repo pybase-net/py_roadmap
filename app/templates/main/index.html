@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flask MVC App{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Hero Section -->
+    <div class="text-center py-12">
+        <h1 class="text-4xl font-bold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+            Welcome to Flask MVC
+        </h1>
+        <p class="max-w-xl mt-5 mx-auto text-xl text-gray-500">
+            A modern Flask application with MVC architecture, TailwindCSS, and Alpine.js
+        </p>
+        <div class="mt-8">
+            <a href="{{ url_for('main.about') }}" 
+               class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Learn More
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="py-12">
+        <div class="max-w-xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gray-900">Features</h2>
+            <p class="mt-4 text-lg text-gray-500">Everything you need to build modern web applications</p>
+        </div>
+        
+        <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Feature 1 -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">MVC Architecture</h3>
+                <p class="text-gray-600">Clean separation of concerns with Models, Views, Controllers, and Services.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">TailwindCSS</h3>
+                <p class="text-gray-600">Utility-first CSS framework for rapid UI development.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Alpine.js</h3>
+                <p class="text-gray-600">Lightweight framework for adding JavaScript behavior to your HTML.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Demo Section -->
+    <div class="py-12 bg-gray-50 rounded-lg mt-12" x-data="{ count: 0, message: 'Hello, Alpine.js!' }">
+        <div class="text-center">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Interactive Demo</h2>
+            <p class="text-gray-600 mb-6">Try Alpine.js interactivity:</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <p class="text-lg" x-text="message"></p>
+                    <input type="text" x-model="message" 
+                           class="mt-2 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                           placeholder="Type something...">
+                </div>
+                
+                <div>
+                    <p class="text-lg">Counter: <span x-text="count" class="font-bold text-indigo-600"></span></p>
+                    <div class="mt-2 space-x-2">
+                        <button @click="count++" 
+                                class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition-colors">
+                            Increment
+                        </button>
+                        <button @click="count--" 
+                                class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors">
+                            Decrement
+                        </button>
+                        <button @click="count = 0" 
+                                class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if data %}
+    <!-- Dynamic Data Section -->
+    <div class="py-12">
+        <div class="text-center">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Dynamic Data</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <pre class="text-left text-sm text-gray-600">{{ data | tojson(indent=2) }}</pre>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
